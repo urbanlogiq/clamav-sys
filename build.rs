@@ -180,7 +180,10 @@ fn main() {
         .probe("libclamav")
         .unwrap();
 
+    let libssl = pkg_config::Config::new().probe("openssl").unwrap();
+
     let mut include_paths = libclamav.include_paths.clone();
+    include_paths.extend(libssl.include_paths);
 
     if let Some(val) = std::env::var_os("OPENSSL_ROOT_DIR") {
         let mut openssl_include_dir = PathBuf::from(val);
